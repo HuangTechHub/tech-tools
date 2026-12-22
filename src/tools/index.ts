@@ -4,6 +4,7 @@ import { tool as basicAuthGenerator } from './basic-auth-generator';
 import { tool as emailNormalizer } from './email-normalizer';
 import { tool as x509CertificateDecoder } from './x509-certificate-decoder';
 import { tool as dnsRecordsLookup } from './dns-records-lookup';
+import { tool as spfDkimDmarcAnalyzer } from './spf-dkim-dmarc-analyzer';
 
 import { tool as asciiTextDrawer } from './ascii-text-drawer';
 
@@ -166,7 +167,7 @@ export const toolsByCategory: ToolCategory[] = [
   },
   {
     name: 'Network',
-    components: [ipv4SubnetCalculator, ipv4AddressConverter, ipv4RangeExpander, macAddressLookup, macAddressGenerator, ipv6UlaGenerator, dnsRecordsLookup],
+    components: [ipv4SubnetCalculator, ipv4AddressConverter, ipv4RangeExpander, macAddressLookup, macAddressGenerator, ipv6UlaGenerator, dnsRecordsLookup, spfDkimDmarcAnalyzer],
   },
   {
     name: 'Math',

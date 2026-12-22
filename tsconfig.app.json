@@ -7,10 +7,12 @@
     "lib": ["ESNext", "DOM"],
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "Node",
-    "baseUrl": ".",
+    "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@it-tools/oggen": ["./node_modules/@it-tools/oggen/dist/index.d.ts"],
+      "figue": ["./node_modules/figue/dist/index.d.ts"],
+      "yaml": ["./node_modules/yaml/dist/index.d.ts"]
     },
     "types": [
       "naive-ui/volar",

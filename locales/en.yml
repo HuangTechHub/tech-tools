@@ -61,6 +61,9 @@ tools:
   dns-records-lookup:
     title: DNS records lookup
     description: Query the DNS records for a given domain name and record type (A, MX, TXT, ...)
+  spf-dkim-dmarc-analyzer:
+    title: SPF / DKIM / DMARC analyzer
+    description: Look up, inspect, validate, and build SPF, DKIM, and DMARC email authentication DNS records.
 
   categories:
     favorite-tools: 'Your favorite tools'
