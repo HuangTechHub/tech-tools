@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Version 2026.12.22-785093c
+
+### Features
+-  add data-test-ids for sample buttons in DMARC analyzer for improved testing (785093c)
+
+### Bug fixes
+-  update GitHub Actions runner to ubuntu-24.04 and adjust cache keys accordingly (ea50622)
+
 ## Version 2026.12.22-c142207
 
 ### Features
