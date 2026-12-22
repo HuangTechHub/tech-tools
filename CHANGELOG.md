@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Version 2026.12.22-c142207
+
+### Features
+-  add SPF, DKIM, and DMARC analyzer component with live domain lookup and manual inspection features (c142207)
+
 ## Version 2026.04.02-7d59c3a
 
 ### Continuous integration
