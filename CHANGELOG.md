@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Version 2026.12.22-f7ba24a
+
+### Bug fixes
+-  update E2E job configuration for Playwright tests to improve performance and reliability (f7ba24a)
+
+### Chores
+-  remove obsolete CI and release workflows; add consolidated CI & Release workflow (27e5487)
+
 ## Version 2026.12.22-785093c
 
 ### Features
