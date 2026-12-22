@@ -11,7 +11,7 @@ test.describe('Tool - SPF / DKIM / DMARC analyzer', () => {
 
   test('Can inspect a DMARC record offline', async ({ page }) => {
     await page.getByText('Inspect Record').click();
-    await page.getByRole('button', { name: 'DMARC' }).click();
+    await page.getByTestId('sample-dmarc').click();
     await expect(page.getByText('DMARC Inspection')).toBeVisible();
     await expect(page.getByText('Policy: reject')).toBeVisible();
   });

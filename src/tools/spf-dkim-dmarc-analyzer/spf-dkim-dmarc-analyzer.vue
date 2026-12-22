@@ -490,13 +490,13 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
             </div>
             <div flex items-center gap-2>
               <span text-xs op-70>Samples:</span>
-              <n-button size="tiny" secondary @click="loadSample('spf')">
+              <n-button size="tiny" secondary data-test-id="sample-spf" @click="loadSample('spf')">
                 SPF
               </n-button>
-              <n-button size="tiny" secondary @click="loadSample('dmarc')">
+              <n-button size="tiny" secondary data-test-id="sample-dmarc" @click="loadSample('dmarc')">
                 DMARC
               </n-button>
-              <n-button size="tiny" secondary @click="loadSample('dkim')">
+              <n-button size="tiny" secondary data-test-id="sample-dkim" @click="loadSample('dkim')">
                 DKIM
               </n-button>
             </div>
