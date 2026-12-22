@@ -250,7 +250,7 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
 </script>
 
 <template>
-  <div>
+  <div class="analyzer-root">
     <n-tabs type="segment" animated>
       <!-- TAB 1: LIVE DOMAIN LOOKUP -->
       <n-tab-pane name="lookup" tab="Domain Lookup">
@@ -326,55 +326,59 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
               </n-alert>
             </div>
 
-            <n-table v-if="report.spf && report.spf.mechanisms.length > 0" :single-line="false" size="small" mb-3>
-              <thead>
-                <tr>
-                  <th>Term</th>
-                  <th>Qualifier</th>
-                  <th>DNS Lookup</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(mech, idx) in report.spf.mechanisms" :key="idx">
-                  <td class="mono">
-                    {{ mech.raw }}
-                  </td>
-                  <td>{{ mech.qualifierLabel }}</td>
-                  <td>
-                    <n-tag :type="mech.countsTowardLookupLimit ? 'warning' : 'default'" size="small">
-                      {{ mech.countsTowardLookupLimit ? '+1 lookup' : '0' }}
-                    </n-tag>
-                  </td>
-                  <td>{{ mech.description }}</td>
-                </tr>
-              </tbody>
-            </n-table>
+            <div v-if="report.spf && report.spf.mechanisms.length > 0" class="table-scroll" mb-3>
+              <n-table :single-line="false" size="small">
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>Qualifier</th>
+                    <th>DNS Lookup</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(mech, idx) in report.spf.mechanisms" :key="idx">
+                    <td class="mono break-all">
+                      {{ mech.raw }}
+                    </td>
+                    <td>{{ mech.qualifierLabel }}</td>
+                    <td>
+                      <n-tag :type="mech.countsTowardLookupLimit ? 'warning' : 'default'" size="small">
+                        {{ mech.countsTowardLookupLimit ? '+1 lookup' : '0' }}
+                      </n-tag>
+                    </td>
+                    <td>{{ mech.description }}</td>
+                  </tr>
+                </tbody>
+              </n-table>
+            </div>
 
             <div v-if="report.spf && report.spf.includedRecords.length > 0">
               <div mb-2 text-sm font-semibold>
                 Resolved Includes / Redirects (Total DNS lookups: {{ report.spf.totalDnsLookups }}/10)
               </div>
-              <n-table :single-line="false" size="small">
-                <thead>
-                  <tr>
-                    <th>Included Domain</th>
-                    <th>Lookups</th>
-                    <th>Record</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(inc, idx) in report.spf.includedRecords" :key="idx">
-                    <td class="mono">
-                      {{ inc.domain }}
-                    </td>
-                    <td>{{ inc.lookups }}</td>
-                    <td class="mono break-all">
-                      {{ inc.record ?? inc.error }}
-                    </td>
-                  </tr>
-                </tbody>
-              </n-table>
+              <div class="table-scroll">
+                <n-table :single-line="false" size="small">
+                  <thead>
+                    <tr>
+                      <th>Included Domain</th>
+                      <th>Lookups</th>
+                      <th>Record</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(inc, idx) in report.spf.includedRecords" :key="idx">
+                      <td class="mono">
+                        {{ inc.domain }}
+                      </td>
+                      <td>{{ inc.lookups }}</td>
+                      <td class="mono break-all">
+                        {{ inc.record ?? inc.error }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </n-table>
+              </div>
             </div>
           </c-card>
 
@@ -395,26 +399,28 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
               </n-alert>
             </div>
 
-            <n-table v-if="report.dmarc && report.dmarc.tags.length > 0" :single-line="false" size="small">
-              <thead>
-                <tr>
-                  <th>Tag</th>
-                  <th>Value</th>
-                  <th>Meaning</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(tag, idx) in report.dmarc.tags" :key="idx">
-                  <td class="mono">
-                    {{ tag.tag }}
-                  </td>
-                  <td class="mono break-all">
-                    {{ tag.value }}
-                  </td>
-                  <td>{{ tag.description }}</td>
-                </tr>
-              </tbody>
-            </n-table>
+            <div v-if="report.dmarc && report.dmarc.tags.length > 0" class="table-scroll">
+              <n-table :single-line="false" size="small">
+                <thead>
+                  <tr>
+                    <th>Tag</th>
+                    <th>Value</th>
+                    <th>Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(tag, idx) in report.dmarc.tags" :key="idx">
+                    <td class="mono">
+                      {{ tag.tag }}
+                    </td>
+                    <td class="mono break-all">
+                      {{ tag.value }}
+                    </td>
+                    <td>{{ tag.description }}</td>
+                  </tr>
+                </tbody>
+              </n-table>
+            </div>
           </c-card>
 
           <!-- DKIM Section -->
@@ -446,26 +452,28 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
                   </n-alert>
                 </div>
 
-                <n-table v-if="entry.analysis && entry.analysis.tags.length > 0" :single-line="false" size="small">
-                  <thead>
-                    <tr>
-                      <th>Tag</th>
-                      <th>Value</th>
-                      <th>Meaning</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(tag, idx) in entry.analysis.tags" :key="idx">
-                      <td class="mono">
-                        {{ tag.tag }}
-                      </td>
-                      <td class="mono break-all">
-                        {{ tag.value.length > 100 ? `${tag.value.slice(0, 100)}…` : tag.value }}
-                      </td>
-                      <td>{{ tag.description }}</td>
-                    </tr>
-                  </tbody>
-                </n-table>
+                <div v-if="entry.analysis && entry.analysis.tags.length > 0" class="table-scroll">
+                  <n-table :single-line="false" size="small">
+                    <thead>
+                      <tr>
+                        <th>Tag</th>
+                        <th>Value</th>
+                        <th>Meaning</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(tag, idx) in entry.analysis.tags" :key="idx">
+                        <td class="mono">
+                          {{ tag.tag }}
+                        </td>
+                        <td class="mono break-all">
+                          {{ tag.value.length > 100 ? `${tag.value.slice(0, 100)}…` : tag.value }}
+                        </td>
+                        <td>{{ tag.description }}</td>
+                      </tr>
+                    </tbody>
+                  </n-table>
+                </div>
               </div>
             </template>
 
@@ -533,26 +541,28 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
               {{ item.message }}
             </n-alert>
           </div>
-          <n-table v-if="manualSpf.mechanisms.length > 0" :single-line="false" size="small">
-            <thead>
-              <tr>
-                <th>Term</th>
-                <th>Qualifier</th>
-                <th>DNS Lookup</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(mech, idx) in manualSpf.mechanisms" :key="idx">
-                <td class="mono">
-                  {{ mech.raw }}
-                </td>
-                <td>{{ mech.qualifierLabel }}</td>
-                <td>{{ mech.countsTowardLookupLimit ? '+1' : '0' }}</td>
-                <td>{{ mech.description }}</td>
-              </tr>
-            </tbody>
-          </n-table>
+          <div v-if="manualSpf.mechanisms.length > 0" class="table-scroll">
+            <n-table :single-line="false" size="small">
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Qualifier</th>
+                  <th>DNS Lookup</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(mech, idx) in manualSpf.mechanisms" :key="idx">
+                  <td class="mono break-all">
+                    {{ mech.raw }}
+                  </td>
+                  <td>{{ mech.qualifierLabel }}</td>
+                  <td>{{ mech.countsTowardLookupLimit ? '+1' : '0' }}</td>
+                  <td>{{ mech.description }}</td>
+                </tr>
+              </tbody>
+            </n-table>
+          </div>
         </c-card>
 
         <!-- Manual DMARC Result -->
@@ -570,26 +580,28 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
               {{ item.message }}
             </n-alert>
           </div>
-          <n-table v-if="manualDmarc.tags.length > 0" :single-line="false" size="small">
-            <thead>
-              <tr>
-                <th>Tag</th>
-                <th>Value</th>
-                <th>Meaning</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(tag, idx) in manualDmarc.tags" :key="idx">
-                <td class="mono">
-                  {{ tag.tag }}
-                </td>
-                <td class="mono break-all">
-                  {{ tag.value }}
-                </td>
-                <td>{{ tag.description }}</td>
-              </tr>
-            </tbody>
-          </n-table>
+          <div v-if="manualDmarc.tags.length > 0" class="table-scroll">
+            <n-table :single-line="false" size="small">
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Value</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(tag, idx) in manualDmarc.tags" :key="idx">
+                  <td class="mono">
+                    {{ tag.tag }}
+                  </td>
+                  <td class="mono break-all">
+                    {{ tag.value }}
+                  </td>
+                  <td>{{ tag.description }}</td>
+                </tr>
+              </tbody>
+            </n-table>
+          </div>
         </c-card>
 
         <!-- Manual DKIM Result -->
@@ -607,26 +619,28 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
               {{ item.message }}
             </n-alert>
           </div>
-          <n-table v-if="manualDkim.tags.length > 0" :single-line="false" size="small">
-            <thead>
-              <tr>
-                <th>Tag</th>
-                <th>Value</th>
-                <th>Meaning</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(tag, idx) in manualDkim.tags" :key="idx">
-                <td class="mono">
-                  {{ tag.tag }}
-                </td>
-                <td class="mono break-all">
-                  {{ tag.value.length > 100 ? `${tag.value.slice(0, 100)}…` : tag.value }}
-                </td>
-                <td>{{ tag.description }}</td>
-              </tr>
-            </tbody>
-          </n-table>
+          <div v-if="manualDkim.tags.length > 0" class="table-scroll">
+            <n-table :single-line="false" size="small">
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Value</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(tag, idx) in manualDkim.tags" :key="idx">
+                  <td class="mono">
+                    {{ tag.tag }}
+                  </td>
+                  <td class="mono break-all">
+                    {{ tag.value.length > 100 ? `${tag.value.slice(0, 100)}…` : tag.value }}
+                  </td>
+                  <td>{{ tag.description }}</td>
+                </tr>
+              </tbody>
+            </n-table>
+          </div>
         </c-card>
       </n-tab-pane>
 
@@ -634,7 +648,7 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
       <n-tab-pane name="builder" tab="Record Builder">
         <div grid grid-cols-1 gap-4 lg:grid-cols-2>
           <!-- SPF Builder -->
-          <c-card title="SPF Record Builder">
+          <c-card min-w-0 title="SPF Record Builder">
             <div mb-3>
               <div mb-1 text-sm>
                 Email Providers
@@ -707,7 +721,7 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
           </c-card>
 
           <!-- DMARC Builder -->
-          <c-card title="DMARC Record Builder">
+          <c-card min-w-0 title="DMARC Record Builder">
             <div grid grid-cols-2 mb-3 gap-3>
               <c-input-text v-model:value="dmarcBuilder.domain" label="Domain" placeholder="example.com" />
               <div>
@@ -794,11 +808,25 @@ function allDmarcDiagnostics(current: DomainEmailAuthReport): DiagnosticItem[] {
 </template>
 
 <style lang="less" scoped>
+.analyzer-root {
+  flex: 1 1 900px !important;
+  max-width: min(1000px, 100%);
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
 .mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .break-all {
   word-break: break-all;
+  overflow-wrap: anywhere;
 }
 </style>
