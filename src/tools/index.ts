@@ -5,6 +5,19 @@ import { tool as emailNormalizer } from './email-normalizer';
 import { tool as x509CertificateDecoder } from './x509-certificate-decoder';
 import { tool as dnsRecordsLookup } from './dns-records-lookup';
 import { tool as spfDkimDmarcAnalyzer } from './spf-dkim-dmarc-analyzer';
+import { tool as emailHeaderAnalyzer } from './email-header-analyzer';
+import { tool as fileHashVerifier } from './file-hash-verifier';
+import { tool as csrGeneratorAndDecoder } from './csr-generator-and-decoder';
+import { tool as csvToJson } from './csv-to-json';
+import { tool as envConverter } from './env-converter';
+import { tool as ipv6SubnetCalculator } from './ipv6-subnet-calculator';
+import { tool as jwtGeneratorAndVerifier } from './jwt-generator-and-verifier';
+import { tool as jsonToSchema } from './json-to-schema';
+import { tool as jsonpathTester } from './jsonpath-tester';
+import { tool as curlConverter } from './curl-converter';
+import { tool as dockerComposeToDockerRun } from './docker-compose-to-docker-run';
+import { tool as dataTransferCalculator } from './data-transfer-calculator';
+import { tool as timezoneConverter } from './timezone-converter';
 
 import { tool as asciiTextDrawer } from './ascii-text-drawer';
 
@@ -94,7 +107,7 @@ import { tool as yamlViewer } from './yaml-viewer';
 export const toolsByCategory: ToolCategory[] = [
   {
     name: 'Crypto',
-    components: [tokenGenerator, hashText, bcrypt, uuidGenerator, ulidGenerator, cypher, bip39, hmacGenerator, rsaKeyPairGenerator, passwordStrengthAnalyser, pdfSignatureChecker, x509CertificateDecoder],
+    components: [tokenGenerator, hashText, fileHashVerifier, bcrypt, uuidGenerator, ulidGenerator, cypher, bip39, hmacGenerator, rsaKeyPairGenerator, passwordStrengthAnalyser, pdfSignatureChecker, x509CertificateDecoder, csrGeneratorAndDecoder],
   },
   {
     name: 'Converter',
@@ -118,6 +131,7 @@ export const toolsByCategory: ToolCategory[] = [
       tomlToYaml,
       xmlToJson,
       jsonToXml,
+      csvToJson,
       markdownToHtml,
     ],
   },
@@ -133,6 +147,7 @@ export const toolsByCategory: ToolCategory[] = [
       otpCodeGeneratorAndValidator,
       mimeTypes,
       jwtParser,
+      jwtGeneratorAndVerifier,
       keycodeInfo,
       slugifyString,
       htmlWysiwygEditor,
@@ -140,6 +155,7 @@ export const toolsByCategory: ToolCategory[] = [
       httpStatusCodes,
       jsonDiff,
       safelinkDecoder,
+      curlConverter,
     ],
   },
   {
@@ -158,16 +174,20 @@ export const toolsByCategory: ToolCategory[] = [
       sqlPrettify,
       chmodCalculator,
       dockerRunToDockerComposeConverter,
+      dockerComposeToDockerRun,
       xmlFormatter,
       yamlViewer,
       emailNormalizer,
       regexTester,
       regexMemo,
+      envConverter,
+      jsonToSchema,
+      jsonpathTester,
     ],
   },
   {
     name: 'Network',
-    components: [ipv4SubnetCalculator, ipv4AddressConverter, ipv4RangeExpander, macAddressLookup, macAddressGenerator, ipv6UlaGenerator, dnsRecordsLookup, spfDkimDmarcAnalyzer],
+    components: [ipv4SubnetCalculator, ipv4AddressConverter, ipv4RangeExpander, macAddressLookup, macAddressGenerator, ipv6UlaGenerator, ipv6SubnetCalculator, dnsRecordsLookup, spfDkimDmarcAnalyzer, emailHeaderAnalyzer],
   },
   {
     name: 'Math',
@@ -175,7 +195,7 @@ export const toolsByCategory: ToolCategory[] = [
   },
   {
     name: 'Measurement',
-    components: [chronometer, temperatureConverter, benchmarkBuilder],
+    components: [chronometer, temperatureConverter, benchmarkBuilder, dataTransferCalculator, timezoneConverter],
   },
   {
     name: 'Text',

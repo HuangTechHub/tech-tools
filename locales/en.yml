@@ -64,6 +64,45 @@ tools:
   spf-dkim-dmarc-analyzer:
     title: SPF / DKIM / DMARC analyzer
     description: Look up, inspect, validate, and build SPF, DKIM, and DMARC email authentication DNS records.
+  email-header-analyzer:
+    title: Email header analyzer
+    description: Parse raw SMTP email headers to inspect delivery hops, per-hop delays, originating IPs, and SPF/DKIM/DMARC verdicts.
+  file-hash-verifier:
+    title: File hash verifier
+    description: Compute MD5, SHA-1, SHA-256, and SHA-512 checksums for local files in-browser and verify against an expected hash.
+  csr-generator-and-decoder:
+    title: CSR generator and decoder
+    description: Generate RSA Certificate Signing Requests (CSR) with SANs locally or decode and verify existing PEM CSRs.
+  csv-to-json:
+    title: CSV to JSON
+    description: Convert CSV/TSV data to JSON with automatic delimiter detection, type parsing, and table preview.
+  env-converter:
+    title: .env converter
+    description: Convert between .env files, JSON, YAML, and Docker Compose environment blocks with secret masking and duplicate detection.
+  ipv6-subnet-calculator:
+    title: IPv6 subnet calculator
+    description: Compress, expand, classify, calculate CIDR ranges, and split IPv6 subnets with reverse DNS output.
+  jwt-generator-and-verifier:
+    title: JWT generator and verifier
+    description: Sign and verify HS256, HS384, HS512, and RS256 JSON Web Tokens locally in your browser.
+  json-to-schema:
+    title: JSON to TypeScript / Zod / JSON Schema
+    description: Infer TypeScript interfaces, Zod validation schemas, or Draft 2020-12 JSON Schema from any JSON payload.
+  jsonpath-tester:
+    title: JSONPath tester
+    description: Evaluate JSONPath queries with wildcards, recursive descent, slices, and filter expressions against JSON data.
+  curl-converter:
+    title: cURL converter
+    description: Convert cURL commands into JavaScript fetch, Axios, Python requests, or PowerShell Invoke-RestMethod code.
+  docker-compose-to-docker-run:
+    title: Docker Compose to docker run
+    description: Convert docker-compose.yml service definitions back into ready-to-run docker run CLI commands.
+  data-transfer-calculator:
+    title: Data storage & transfer calculator
+    description: Convert between decimal (SI) and binary (IEC) storage units and estimate transfer times across network speeds.
+  timezone-converter:
+    title: Timezone & meeting time converter
+    description: Convert timestamps across IANA timezones with DST handling, business-hours indicators, and shareable formats.
 
   categories:
     favorite-tools: 'Your favorite tools'
