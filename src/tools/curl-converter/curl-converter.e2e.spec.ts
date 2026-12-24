@@ -11,7 +11,7 @@ test.describe('Tool - cURL converter', () => {
 
   test('Converts sample cURL to fetch and PowerShell', async ({ page }) => {
     await expect(page.getByTestId('area-content')).toContainText('await fetch(');
-    await page.getByText('PowerShell').click();
+    await page.getByRole('button', { name: 'PowerShell' }).click();
     await expect(page.getByTestId('area-content')).toContainText('Invoke-RestMethod');
   });
 });

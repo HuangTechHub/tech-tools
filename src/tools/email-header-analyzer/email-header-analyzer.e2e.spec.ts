@@ -13,6 +13,6 @@ test.describe('Tool - Email header analyzer', () => {
     await expect(page.getByText('SPF: PASS')).toBeVisible();
     await expect(page.getByText('DKIM: PASS')).toBeVisible();
     await expect(page.getByText('DMARC: PASS')).toBeVisible();
-    await expect(page.getByText('Weekly Security Digest')).toBeVisible();
+    await expect(page.getByText('Weekly Security Digest').first()).toBeVisible();
   });
 });

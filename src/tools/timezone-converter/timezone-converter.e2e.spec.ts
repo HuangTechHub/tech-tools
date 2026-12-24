@@ -11,7 +11,7 @@ test.describe('Tool - Timezone & meeting time converter', () => {
 
   test('Displays world timezone comparison table and UTC offsets', async ({ page }) => {
     await expect(page.getByText('Meeting Time Comparison')).toBeVisible();
-    await expect(page.getByText('UTC+00:00')).toBeVisible();
+    await expect(page.getByText('UTC+00:00').first()).toBeVisible();
     await expect(page.getByText('Asia/Tokyo')).toBeVisible();
   });
 });
