@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## Version 2026.12.24-3b807cc
+
+### Features
+-  add JWT generator and verifier tool with HS256, HS384, HS512, and RS256 support (b2da687)
+
+### Bug fixes
+-  update test selectors for cURL converter, email header analyzer, and timezone converter tools (3b807cc)
+-  update pnpm/action-setup to version 5 in CI & Release workflow (f4ebb64)
+
 ## Version 2026.12.22-f7ba24a
 
 ### Bug fixes
